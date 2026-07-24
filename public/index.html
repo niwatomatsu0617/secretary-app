@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自分専用の秘書アプリ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header class="app-header">
+    <div class="app-header-icon">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H18a1 1 0 0 1 1 1v17a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 18.5v-14Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H19" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 7h7M8 10h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <h1>自分専用の秘書アプリ</h1>
+      <p class="app-subtitle">メモとタスクをまとめて管理</p>
+    </div>
+  </header>
+
+  <section class="dashboard">
+    <div class="stat-card">
+      <div class="stat-icon icon-notes">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 13h6M9 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="stat-value" id="stat-notes">0</div>
+        <div class="stat-label">メモ件数</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon icon-tasks">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 3h6v3H9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 13 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <div class="stat-value" id="stat-tasks">0</div>
+        <div class="stat-label">タスク件数</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon icon-open">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <div class="stat-value" id="stat-open-tasks">0</div>
+        <div class="stat-label">未完了タスク</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="latest-reflection">
+    <div class="latest-reflection-header">
+      <span class="panel-icon">🪞</span>
+      <span>最新の振り返り</span>
+      <span class="latest-reflection-week" id="latest-reflection-week"></span>
+    </div>
+    <p class="latest-reflection-comment" id="latest-reflection-comment"></p>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2><span class="panel-icon">📝</span>メモ</h2>
+      <form id="note-form" class="form">
+        <input type="text" id="note-title" placeholder="タイトル" required>
+        <textarea id="note-body" placeholder="本文" rows="3"></textarea>
+        <button type="submit">メモを追加</button>
+      </form>
+      <ul id="note-list" class="list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2><span class="panel-icon">✅</span>タスク</h2>
+      <form id="task-form" class="form">
+        <input type="text" id="task-title" placeholder="タスク内容" required>
+        <button type="submit">タスクを追加</button>
+      </form>
+      <ul id="task-list" class="list"></ul>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2><span class="panel-icon">🪞</span>週次振り返り</h2>
+    <form id="reflection-form" class="form">
+      <textarea id="reflection-comment" placeholder="今週の振り返りを記入..." rows="3" required></textarea>
+      <button type="submit">振り返りを記録</button>
+    </form>
+    <ul id="reflection-list" class="list"></ul>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
